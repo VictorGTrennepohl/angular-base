@@ -1,0 +1,39 @@
+<h2 class="mb-3">Lojas</h2>
+<div class="row g-2 align-itens-center mb-3">
+    <div class="col-sm-6 col-md-4">
+        <input class="form-control"
+                    [(ngModel)]="novoNome"
+                    placeholder="Nome da Loja" >
+    </div>
+    <div class="col-sm-6 col-md-4">
+        <input class="form-control"
+                    [(ngModel)]="novoCnpj"
+                    placeholder="Cnpj da loja" >
+    </div>
+    <div class="col-sm-6 col-md-4">
+        <input class="form-control"
+                    [(ngModel)]="novoTelefone"
+                    placeholder="Telefone da loja" >
+    </div>
+    <div class="col-sm-6 col-md-4">
+        <input class="form-control"
+                    [(ngModel)]="novoEndereco"
+                    placeholder="Endereço da loja" >
+    </div>
+    
+    <div class="col-auto">
+        <!-- <button class="btn btn-primary" (click)="adicionar()">Adicionar</button> -->
+    </div>
+</div>
+<ul class="list-group mb-3">
+    @for (p of lojas; track p.id){
+        <li class="list-group-item d-flex justify-content-between align-items-venter">
+            <span>{{p.id}} - {{p.nome}} - {{p.cnpj}} - {{p.telefone}} - {{p.endereco}}</span>
+            <!-- <button class="btn btn-sm btn-outline-danger" (click)="remover(p.id)">Remover</button> -->
+        </li>
+    }
+</ul>
+
+@if (lojas.length === 0){
+    <div class="alert alert-info">Nenhum loja cadastrado</div>
+}
