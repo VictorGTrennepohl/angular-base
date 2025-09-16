@@ -16,8 +16,9 @@ export class ProdutoComponent {
   produtos: ProdutoModel[]=[];
   novoNome = '';
   novoPreco = '';
-  novaDescricao = '';
+  novoDescricao = '';
   erro = '';
+  sucesso ='';
 
   loading = false;
 
@@ -41,21 +42,64 @@ export class ProdutoComponent {
       })
   }
 
-  
-  // adicionar(){
-  //   const nome= this.novoNome.trim();
-  //   const preco= this.novoPreco;
-  //   const descricao= this.novaDescricao.trim();
-  //   if(!nome) return;
-  //   this.service.adicionar(nome, preco, descricao);
-  //   this.novoNome ='';
-  //   this.novoPreco = 0;
-  //   this.carregar();
-  // }
+  adicionar(){
+    this.erro='';
+    const precoNum = Number(this.novoPreco);
+    if (!this.novoNome.trim()){
+      this.erro = 'Informe o nome';
+      return;
+    }
+    if (!this.novoDescricao.trim()){
+      this.erro = 'Informe a descrição';
+      return;
+    }
+    if (Number.isNaN(precoNum) || precoNum < 0){
+      this.erro = 'Preço invalido';
+      return;
+    }
 
-  // remover(id: number){
-  //   this.service.remover(id);
-  //   this.carregar();
-  // }
+    const payload : ProdutoModel={
+      id:'',
+      nome: this.novoNome,
+      descricao : this.novoDescricao,
+      preco: precoNum
+    }
+
+    this.loading = true;
+    this.service.adicionar(payload).subscribe({
+      next:(p) => {
+        this.sucesso = `Produto ${p.nome} salvo com sucesso`
+        this.loading = false;
+        this.novoNome = '';
+        this.novoDescricao = '';
+        this.novoPreco='';
+        this.carregar();
+        setTimeout(() => this.sucesso = '', 3000);
+      },
+        error:(e) => {
+          this.erro = e.message || 'Falha ao salvar o produto'
+          this.loading = false;
+        }
+    })
+  }
+  remover(id: string){
+    this.service.remover(id).subscribe({
+      next: (msg: string) => {
+        this.sucesso = msg || 'Produto removido com sucesso'
+        this.carregar();
+        setTimeout(() => this.sucesso = '', 3000);
+      },
+      error: e => {
+        this.erro = e.message || 'Deu ruim';
+      }
+    })
+   }
+  
+  
+
+  // // // // remover(id: number){
+  // // // //   this.service.remover(id);
+  // // // //   this.carregar();
+  // // // // }
 
 }
