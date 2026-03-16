@@ -14,9 +14,13 @@ export class ProdutoComponent {
   private service = inject(ProdutoService);
 
   produtos: ProdutoModel[]=[];
+
+  editarItem: ProdutoModel | null = null;
+
   novoNome = '';
   novoPreco = '';
   novoDescricao = '';
+  novalojaId = '';
   erro = '';
   sucesso ='';
 
@@ -57,12 +61,17 @@ export class ProdutoComponent {
       this.erro = 'Preço invalido';
       return;
     }
+    if (!this.novalojaId.trim()) { 
+      this.erro = 'Informe o ID da loja';
+      return;
+    }
 
     const payload : ProdutoModel={
       id:'',
       nome: this.novoNome,
       descricao : this.novoDescricao,
-      preco: precoNum
+      preco: precoNum,
+      lojaId: this.novalojaId.trim()
     }
 
     this.loading = true;
@@ -73,6 +82,7 @@ export class ProdutoComponent {
         this.novoNome = '';
         this.novoDescricao = '';
         this.novoPreco='';
+        this.novalojaId = '';
         this.carregar();
         setTimeout(() => this.sucesso = '', 3000);
       },
@@ -93,6 +103,24 @@ export class ProdutoComponent {
         this.erro = e.message || 'Deu ruim';
       }
     })
+   }
+   editar(){
+    if (!this.editarItem?.id){
+      return;
+    }
+    this.loading = true;
+    this.service.editar(this.editarItem.id, this.editarItem).subscribe({
+      next: result =>{
+        if(result){
+          this.carregar();
+          this.sucesso ='Produto atualizado com sucesso';
+          setTimeout(() => this.sucesso = '', 3000);
+        }
+      },
+      error: e =>{
+        this.erro = e.message || 'Falha ao editar';
+      }
+    });
    }
   
   

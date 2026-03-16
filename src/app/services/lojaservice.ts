@@ -15,6 +15,21 @@ export class LojaService {
     return this.http.get<LojaModel[]>(`${this.base}/listar`).pipe(catchError(this.handle));
   }
 
+  adicionar(loja: LojaModel): Observable<LojaModel>{
+    return this.http.post<LojaModel>(`${this.base}/salvar`, loja)
+    .pipe(catchError(this.handle));
+  }
+
+  remover(id: string): Observable<string>{
+    return this.http.post(`${this.base}/apagar/${id}`, null,
+    {responseType: 'text'}).pipe(catchError(this.handle));
+  }
+
+  editar(id: string, loja: LojaModel): Observable<LojaModel>{
+    return this.http.post<LojaModel>(`${this.base}/editar/${id}`, loja)
+    .pipe(catchError(this.handle));
+  }
+
   private handle(err: HttpErrorResponse){
     const msg = err.error?.message || err.error?.erro || err.message || 'Erro inesperado';
     return throwError( () => new Error(msg) );

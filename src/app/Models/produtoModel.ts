@@ -3,4 +3,5 @@ export interface ProdutoModel{
     nome: string;
     preco: number;
     descricao: string;
+    lojaId: string;
 }
